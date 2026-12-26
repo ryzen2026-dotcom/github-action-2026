@@ -10,7 +10,7 @@ jobs:
         steps:
 
             - name: checkout git
-              run:  actions/checkout@v7
+              uses:  actions/checkout@v7
 
             - name: run linter
               run: pip install ruff
