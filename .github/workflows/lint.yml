@@ -1,0 +1,19 @@
+name: lint
+
+on:
+    push:
+        paths: "*.py"
+
+jobs:
+    code-linting:
+        runs-on: ubuntu-latest
+        steps:
+
+            - name: checkout git
+              run:  actions/checkout@v7
+
+            - name: run linter
+              run: pip install ruff
+
+            - name: check the files for linting
+              run: ruff check .
